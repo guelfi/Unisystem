@@ -2,7 +2,7 @@
 
 Sistema fullstack desenvolvido com .NET Core 8 (backend) e Angular 21 (frontend) para gestão de usuários com autenticação JWT.
 
-**🌐 Em Produção:** http://129.153.86.168/unisystem/
+**🌐 Em Produção:** http://<OCI_HOST>/unisystem/
 
 ---
 
@@ -119,9 +119,9 @@ src/app/
 ## 🌐 URLs de Acesso
 
 ### Produção (OCI)
-- **Frontend**: http://129.153.86.168/unisystem/
-- **API Swagger**: http://129.153.86.168/unisystem-api/swagger/index.html
-- **API Base**: http://129.153.86.168/unisystem-api/api
+- **Frontend**: http://<OCI_HOST>/unisystem/
+- **API Swagger**: http://<OCI_HOST>/unisystem-api/swagger/index.html
+- **API Base**: http://<OCI_HOST>/unisystem-api/api
 
 ### Desenvolvimento Local
 - **Frontend**: http://localhost:5051
@@ -331,7 +331,7 @@ O projeto está deployado na Oracle Cloud Infrastructure com:
 - Nginx como reverse proxy
 - Docker containers para API e Frontend
 - Volume persistente para SQLite
-- Acesso via IP público: 129.153.86.168
+- Acesso via IP público: <OCI_HOST>
 
 **Configurações:**
 - API: Porta interna 5050, exposta via `/unisystem-api/`

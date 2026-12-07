@@ -6,7 +6,7 @@ This file provides guidance to WARP (warp.dev) when working with code in this re
 
 **Unisystem** is a fullstack user management system built with **.NET Core 8** (backend) and **Angular 21** (frontend) demonstrating Clean Architecture, CQRS pattern, and JWT authentication. The project is **100% complete and deployed to production** on Oracle Cloud Infrastructure (OCI).
 
-**Production:** http://129.153.86.168/unisystem/  
+**Production:** http://<OCI_HOST>/unisystem/\
 **Stack:** .NET Core 8 + Angular 21 + SQLite + Docker + Nginx
 
 ---
@@ -99,7 +99,7 @@ cd /home/guelfi/Projetos
 **Production Update:**
 ```bash
 # SSH into OCI
-ssh -i ~/.ssh/ssh-key-2025-08-28.key ubuntu@129.153.86.168
+ssh -i ~/.ssh/ssh-key-2025-08-28.key ubuntu@<OCI_HOST>
 
 # Navigate and update
 cd /var/www/Unisystem
@@ -230,7 +230,7 @@ frontend/src/app/
 ### Production (OCI)
 
 **Infrastructure:**
-- Server: 129.153.86.168
+- Server: <OCI_HOST>
 - Reverse Proxy: Nginx (shared with other projects)
 - Network: `projetos-net` (Docker network)
 - Volumes: `unisystem-db-data` (SQLite persistence)
@@ -329,7 +329,7 @@ Unisystem is **one of 6 projects** in a larger ecosystem:
 6. **Unisystem** (user management - this project)
 
 All projects share:
-- Same OCI server (129.153.86.168)
+- Same OCI server (<OCI_HOST>)
 - Same Nginx reverse proxy
 - Same Docker network (`projetos-net`)
 - Similar deployment patterns
