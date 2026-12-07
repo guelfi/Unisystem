@@ -59,8 +59,8 @@ dotnet run --urls "http://localhost:5050"
 **Swagger Local:** http://localhost:5050/swagger
 
 ### Produção
-**API:** http://129.153.86.168/unisystem-api/api  
-**Swagger:** http://129.153.86.168/unisystem-api/swagger/index.html
+**API:** http://<OCI_HOST>/unisystem-api/api\
+**Swagger:** http://<OCI_HOST>/unisystem-api/swagger/index.html
 
 ---
 
@@ -106,7 +106,7 @@ npm start
 **URL Local:** http://localhost:5051
 
 ### Produção
-**Frontend:** http://129.153.86.168/unisystem/
+**Frontend:** http://<OCI_HOST>/unisystem/
 
 ---
 
@@ -159,7 +159,7 @@ npm start
 
 ### Infraestrutura OCI
 
-**Servidor:** 129.153.86.168  
+**Servidor:** <OCI_HOST>\
 **Containers:**
 - `unisystem-api` (porta interna 5050)
 - `unisystem-frontend` (porta interna 80)
@@ -206,11 +206,11 @@ npm start
 ## 🧪 Como Testar
 
 ### Produção (OCI)
-1. Frontend: http://129.153.86.168/unisystem/
+1. Frontend: http://<OCI_HOST>/unisystem/
 2. Cadastre um novo usuário
 3. Faça login com as credenciais
 4. Visualize a lista de usuários
-5. Teste Swagger: http://129.153.86.168/unisystem-api/swagger/index.html
+5. Teste Swagger: http://<OCI_HOST>/unisystem-api/swagger/index.html
 
 ### Local
 ```bash
@@ -294,9 +294,9 @@ Acesse: http://localhost:5051
 
 | Ambiente | Tipo | URL |
 |----------|------|-----|
-| **Produção** | Frontend | http://129.153.86.168/unisystem/ |
-| **Produção** | API Swagger | http://129.153.86.168/unisystem-api/swagger/index.html |
-| **Produção** | API Base | http://129.153.86.168/unisystem-api/api |
+| **Produção** | Frontend | http://<OCI_HOST>/unisystem/ |
+| **Produção** | API Swagger | http://<OCI_HOST>/unisystem-api/swagger/index.html |
+| **Produção** | API Base | http://<OCI_HOST>/unisystem-api/api |
 | **Local** | Frontend | http://localhost:5051 |
 | **Local** | API | http://localhost:5050 |
 | **Local** | Swagger | http://localhost:5050/swagger |

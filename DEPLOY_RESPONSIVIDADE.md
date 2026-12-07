@@ -64,9 +64,9 @@ docker run -d --name unisystem-frontend --network www_projetos-net --restart unl
 
 ## 🌐 URLs de Produção
 
-- **Frontend:** http://129.153.86.168/unisystem/
-- **API:** http://129.153.86.168/unisystem-api/api
-- **Swagger:** http://129.153.86.168/unisystem-api/swagger/index.html
+- **Frontend:** http://<OCI_HOST>/unisystem/
+- **API:** http://<OCI_HOST>/unisystem-api/api
+- **Swagger:** http://<OCI_HOST>/unisystem-api/swagger/index.html
 
 ---
 
@@ -103,7 +103,7 @@ docker logs unisystem-frontend --tail 20
 
 #### HTML
 ```bash
-curl -s http://129.153.86.168/unisystem/ | grep -E "(title|viewport|theme-color)"
+curl -s http://<OCI_HOST>/unisystem/ | grep -E "(title|viewport|theme-color)"
 ```
 ```
 <title>Unisystem - Gestão de Usuários</title>
@@ -113,7 +113,7 @@ curl -s http://129.153.86.168/unisystem/ | grep -E "(title|viewport|theme-color)
 
 #### CSS
 ```bash
-curl -sI http://129.153.86.168/unisystem/styles-4EJ2HQYY.css
+curl -sI http://<OCI_HOST>/unisystem/styles-4EJ2HQYY.css
 ```
 ```
 HTTP/1.1 200 OK
@@ -122,7 +122,7 @@ Content-Length: 749
 
 #### JavaScript
 ```bash
-curl -sI http://129.153.86.168/unisystem/main-3GXW3DNN.js
+curl -sI http://<OCI_HOST>/unisystem/main-3GXW3DNN.js
 ```
 ```
 HTTP/1.1 200 OK

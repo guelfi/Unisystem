@@ -21,9 +21,9 @@ Projeto desenvolvido como **Teste Prático para Desenvolvedor Fullstack**, demon
 
 | Componente | Porta | URL Local | URL Produção |
 |------------|-------|-----------|--------------|
-| API | 5050 | http://localhost:5050 | http://129.153.86.168/unisystem-api/api |
-| Frontend | 5051 | http://localhost:5051 | http://129.153.86.168/unisystem/ |
-| Swagger | 5050 | http://localhost:5050/swagger | http://129.153.86.168/unisystem-api/swagger/index.html |
+| API | 5050 | http://localhost:5050 | http://<OCI_HOST>/unisystem-api/api |
+| Frontend | 5051 | http://localhost:5051 | http://<OCI_HOST>/unisystem/ |
+| Swagger | 5050 | http://localhost:5050/swagger | http://<OCI_HOST>/unisystem-api/swagger/index.html |
 
 ## 🗄️ BANCO DE DADOS
 
@@ -124,7 +124,7 @@ docker-compose up -d
 ## 🚀 DEPLOY PRODUÇÃO
 
 ### Infraestrutura OCI
-- **Servidor:** 129.153.86.168
+- **Servidor:** <OCI_HOST>
 - **Nginx:** Reverse proxy compartilhado
 - **Network:** projetos-net
 - **Volumes:** unisystem-db-data
@@ -235,13 +235,13 @@ bash test-api.sh
 - [RESPONSIVIDADE.md](./RESPONSIVIDADE.md) - Melhorias de responsividade mobile
 - [DEPLOY_RESPONSIVIDADE.md](./DEPLOY_RESPONSIVIDADE.md) - Deploy de responsividade na OCI
 - Swagger Local: http://localhost:5050/swagger
-- Swagger Produção: http://129.153.86.168/unisystem-api/swagger/index.html
+- Swagger Produção: http://<OCI_HOST>/unisystem-api/swagger/index.html
 
 ## 🔗 LINKS
 
 - Repositório: https://github.com/guelfi/Unisystem
-- Produção Frontend: http://129.153.86.168/unisystem/
-- Produção API: http://129.153.86.168/unisystem-api/swagger/index.html
+- Produção Frontend: http://<OCI_HOST>/unisystem/
+- Produção API: http://<OCI_HOST>/unisystem-api/swagger/index.html
 - Docs Central: /mnt/c/Users/SP-MGUELFI/Projetos/PROMPT_MESTRE.md
 
 ---

@@ -109,7 +109,7 @@ git pull
 docker-compose -f docker-compose-oci-completo.yml up -d --build unisystem-frontend
 ```
 
-Acesse: http://129.153.86.168/unisystem/
+Acesse: http://<OCI_HOST>/unisystem/
 
 ---
 

@@ -1,0 +1,44 @@
+name: unisystem
+
+services:
+  unisystem-api:
+    image: ${IMAGE_API:?digest obrigatorio}
+    container_name: unisystem-api
+    ports:
+      - "6020:5050"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Jwt__Secret: ${UNISYSTEM_JWT_SECRET:?segredo JWT obrigatorio}
+    volumes:
+      - unisystem-db-data:/app/database
+    networks:
+      - unisystem-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bash", "-c", "true > /dev/tcp/127.0.0.1/5050"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  unisystem-frontend:
+    image: ${IMAGE_FRONTEND:?digest obrigatorio}
+    container_name: unisystem-frontend
+    ports:
+      - "6025:80"
+    depends_on:
+      - unisystem-api
+    networks:
+      - unisystem-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- -T 5 http://127.0.0.1/ >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  unisystem-net:
+    driver: bridge
+
+volumes:
+  unisystem-db-data:

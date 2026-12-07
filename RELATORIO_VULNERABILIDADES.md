@@ -45,7 +45,7 @@
 **Arquivos:**
 - `frontend/nginx.conf:2` — apenas `listen 80`
 - `src/Unisystem.API/Program.cs` — sem `UseHttpsRedirection()` / `UseHsts()`
-- Produção: `http://129.153.86.168` (CORS em `Program.cs:54`)
+- Produção: `http://<OCI_HOST>` (CORS em `Program.cs:54`)
 
 **Problema:** Todo o tráfego é HTTP. O login envia a senha em claro e o JWT de 8h pode ser interceptado em qualquer ponto da rede.
 
@@ -127,7 +127,7 @@
 
 ### 9. CORS com origens HTTP e IP de LAN hardcoded
 
-**Arquivo:** `src/Unisystem.API/Program.cs:54` — origens incluem `http://129.153.86.168`, `http://localhost` e `http://192.168.15.119` (rede local do desenvolvedor), com `AllowCredentials()`.
+**Arquivo:** `src/Unisystem.API/Program.cs:54` — origens incluem `http://<OCI_HOST>`, `http://localhost` e `http://192.168.15.119` (rede local do desenvolvedor), com `AllowCredentials()`.
 
 **Problema:** Não é `AllowAnyOrigin` (risco limitado), mas IP privado de LAN não deveria estar na política de produção e as origens deveriam ser HTTPS.
 

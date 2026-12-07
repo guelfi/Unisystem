@@ -4,7 +4,7 @@
 
 **Unisystem** é um sistema de gestão de usuários fullstack desenvolvido como teste prático para desenvolvedor, com 100% de conclusão e deploy em produção.
 
-**Status:** ✅ 100% funcional em produção (OCI: 129.153.86.168)
+**Status:** ✅ 100% funcional em produção (OCI: <OCI_HOST>)
 
 ---
 
@@ -89,9 +89,9 @@
 ## 📦 Deploy
 
 ### Produção OCI
-- **Frontend**: http://129.153.86.168/unisystem/
-- **API**: http://129.153.86.168/unisystem-api/api
-- **Swagger**: http://129.153.86.168/unisystem-api/swagger/index.html
+- **Frontend**: http://<OCI_HOST>/unisystem/
+- **API**: http://<OCI_HOST>/unisystem-api/api
+- **Swagger**: http://<OCI_HOST>/unisystem-api/swagger/index.html
 
 ### Infraestrutura
 - Containers: unisystem-api, unisystem-frontend, nginx-proxy
@@ -255,9 +255,9 @@ frontend/src/app/
 - Swagger: http://localhost:5050/swagger
 
 ### Ambiente Produção
-- Frontend: http://129.153.86.168/unisystem/
-- API: http://129.153.86.168/unisystem-api/api
-- Swagger: http://129.153.86.168/unisystem-api/swagger/index.html
+- Frontend: http://<OCI_HOST>/unisystem/
+- API: http://<OCI_HOST>/unisystem-api/api
+- Swagger: http://<OCI_HOST>/unisystem-api/swagger/index.html
 
 ---
 

@@ -1,0 +1,57 @@
+name: CD - OCI v2
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirmation_value:
+        description: Digite YES para autorizar deploy ou rollback
+        type: string
+        default: ''
+      dry_run:
+        description: Validar imagens ARM64 e executar Trivy
+        type: boolean
+        default: true
+      rollback_only:
+        description: Restaurar a versão anterior na OCI
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy-compose:
+    if: ${{ github.event_name == 'pull_request' || inputs.dry_run || github.ref == 'refs/heads/main' }}
+    uses: guelfi/oci-workflows/.github/workflows/deploy-compose.yml@b333bb1c677322dfd4e28f28015090d03c873794 # v1
+    with:
+      project_name: unisystem
+      platform: linux/arm64
+      dry_run: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
+      require_confirmation: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run }}
+      confirmation_value: ${{ inputs.confirmation_value }}
+      rollback_only: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && inputs.rollback_only }}
+      smoke_urls_json: '["https://unisystem.guelfi.com.br"]'
+      services_json: >-
+        [
+          {
+            "env_var": "IMAGE_API",
+            "image": "ghcr.io/guelfi/unisystem-api",
+            "context": ".",
+            "dockerfile": "Dockerfile.api"
+          },
+          {
+            "env_var": "IMAGE_FRONTEND",
+            "image": "ghcr.io/guelfi/unisystem-frontend",
+            "context": "frontend",
+            "dockerfile": "frontend/Dockerfile",
+            "build_args": ["BASE_HREF=/", "API_URL=/api"]
+          }
+        ]
+    secrets:
+      SSH_HOST: ${{ secrets.OCI_HOST }}
+      SSH_USER: ${{ secrets.OCI_USER }}
+      SSH_PRIVATE_KEY: ${{ secrets.OCI_SSH_PRIVATE_KEY }}
+      SSH_HOST_KEY: ${{ secrets.SSH_HOST_KEY }}
