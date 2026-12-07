@@ -15,7 +15,7 @@ services:
       - unisystem-net
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "bash", "-c", "true > /dev/tcp/127.0.0.1/5050"]
+      test: ["CMD", "wget", "-qO", "/dev/null", "-T", "5", "http://127.0.0.1:5050/swagger/v1/swagger.json"]
       interval: 30s
       timeout: 10s
       retries: 3

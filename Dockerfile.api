@@ -10,20 +10,23 @@ COPY ["src/Unisystem.Domain/Unisystem.Domain.csproj", "Unisystem.Domain/"]
 COPY ["src/Unisystem.Infrastructure/Unisystem.Infrastructure.csproj", "Unisystem.Infrastructure/"]
 
 # Restore dependencies
-RUN dotnet restore "Unisystem.API/Unisystem.API.csproj" -a "$TARGETARCH"
+RUN dotnet restore "Unisystem.API/Unisystem.API.csproj" -a "$TARGETARCH" --os linux-musl
 
 # Copy source code
 COPY src/ .
 
 # Publish for the target architecture, including the native SQLite library.
 WORKDIR "/src/Unisystem.API"
-RUN dotnet publish -c Release -a "$TARGETARCH" --no-restore -o /app/publish /p:UseAppHost=false \
+RUN dotnet publish -c Release -a "$TARGETARCH" --os linux-musl --no-restore -o /app/publish /p:UseAppHost=false \
     && test -f /app/publish/libe_sqlite3.so
 
 # Runtime stage
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine3.24 AS final
 WORKDIR /app
 EXPOSE 5050
+
+RUN apk upgrade --no-cache \
+    && apk add --no-cache icu-libs icu-data-full
 
 # Copy published files
 COPY --from=build /app/publish .
@@ -34,6 +37,7 @@ RUN mkdir -p /app/database
 # Set environment variables
 ENV ASPNETCORE_URLS=http://+:5050
 ENV ASPNETCORE_ENVIRONMENT=Production
+ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
 ENV ConnectionStrings__DefaultConnection="Data Source=/app/database/unisystem.db"
 
 ENTRYPOINT ["dotnet", "Unisystem.API.dll"]
