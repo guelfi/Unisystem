@@ -1,5 +1,5 @@
-# Build stage
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+# The Alpine SDK selects the same musl runtime family as the final image.
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:8.0-alpine3.24 AS build
 ARG TARGETARCH
 WORKDIR /src
 
@@ -10,14 +10,14 @@ COPY ["src/Unisystem.Domain/Unisystem.Domain.csproj", "Unisystem.Domain/"]
 COPY ["src/Unisystem.Infrastructure/Unisystem.Infrastructure.csproj", "Unisystem.Infrastructure/"]
 
 # Restore dependencies
-RUN dotnet restore "Unisystem.API/Unisystem.API.csproj" -a "$TARGETARCH" --os linux-musl
+RUN dotnet restore "Unisystem.API/Unisystem.API.csproj" -a "$TARGETARCH"
 
 # Copy source code
 COPY src/ .
 
 # Publish for the target architecture, including the native SQLite library.
 WORKDIR "/src/Unisystem.API"
-RUN dotnet publish -c Release -a "$TARGETARCH" --os linux-musl --no-restore -o /app/publish /p:UseAppHost=false \
+RUN dotnet publish -c Release -a "$TARGETARCH" --no-restore -o /app/publish /p:UseAppHost=false \
     && test -f /app/publish/libe_sqlite3.so
 
 # Runtime stage
