@@ -33,7 +33,7 @@ jobs:
     with:
       project_name: unisystem
       platform: linux/arm64
-      dry_run: ${{ github.event_name == 'pull_request' || inputs.dry_run }}
+      dry_run: ${{ github.event_name == 'pull_request' || (inputs.dry_run || false) }}
       require_confirmation: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run }}
       confirmation_value: ${{ inputs.confirmation_value }}
       rollback_only: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && inputs.rollback_only }}
