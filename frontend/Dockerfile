@@ -20,7 +20,10 @@ RUN npm run build -- --configuration production --base-href="$BASE_HREF"
 # Runtime stage with nginx
 FROM nginx:1.30.8-alpine3.24-slim@sha256:e9eaa7298465eab06d618c51556fdcf3fb5061f9ff40bd28ee898fbd7ee7f900 AS final
 
-RUN cp -a /etc/nginx /tmp/nginx-orig \
+# Mude APK_REFRESH para forçar novo apk upgrade quando o cache de build segurar pacotes vulneráveis
+ARG APK_REFRESH=2026-12-21
+RUN echo "apk refresh: ${APK_REFRESH}" \
+    && cp -a /etc/nginx /tmp/nginx-orig \
     && apk upgrade --no-cache \
     && rm -rf /etc/nginx \
     && mv /tmp/nginx-orig /etc/nginx \
