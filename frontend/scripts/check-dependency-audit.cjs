@@ -1,6 +1,11 @@
 const fs = require('node:fs');
-// Unpatched braces used by Angular/Karma build tooling; never shipped in the static image.
-const knownDevelopmentAdvisory = 'https://github.com/advisories/GHSA-vfj7-8cjw-p6xm';
+// Unpatched braces and domutils 3.x used only by Angular/Karma build tooling (never shipped in the static nginx image).
+// domutils@4 breaks Angular 21 (@angular/build / beasties) with "adapter.isTag is not a function".
+const knownDevelopmentAdvisories = new Set([
+  'https://github.com/advisories/GHSA-vfj7-8cjw-p6xm',
+  'https://github.com/advisories/GHSA-42h4-gpjh-8xhf',
+  'https://github.com/advisories/GHSA-67qx-9g9r-35qr',
+]);
 function check(report, lock) {
   if (!report.vulnerabilities || !report.metadata?.vulnerabilities || !lock.packages) {
     throw new Error('A complete npm audit report and lockfile are required');
@@ -19,7 +24,7 @@ function check(report, lock) {
     if (!['high', 'critical'].includes(value.severity)) continue;
     const ids = leaves(name);
     const onlyDevelopment = value.nodes.length > 0 && value.nodes.every(path => lock.packages[path]?.dev === true);
-    if (onlyDevelopment && ids.length > 0 && ids.every(id => id === knownDevelopmentAdvisory)) reviewed.push(name);
+    if (onlyDevelopment && ids.length > 0 && ids.every(id => knownDevelopmentAdvisories.has(id))) reviewed.push(name);
     else blocked.push(name);
   }
   return { blocked, reviewed };

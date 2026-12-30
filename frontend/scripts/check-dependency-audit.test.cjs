@@ -10,6 +10,10 @@ function fixture(dev = true, url = 'https://github.com/advisories/GHSA-vfj7-8cjw
 test('reviewed advisory is accepted only for development dependency chains', () => {
   assert.deepEqual(check(...fixture()).blocked, []);
   assert.deepEqual(check(...fixture(false)).blocked.sort(), ['braces', 'builder']);
+  assert.deepEqual(check(...fixture(true, 'https://github.com/advisories/GHSA-42h4-gpjh-8xhf')).blocked, []);
+  assert.deepEqual(check(...fixture(false, 'https://github.com/advisories/GHSA-42h4-gpjh-8xhf')).blocked.sort(), ['braces', 'builder']);
+  assert.deepEqual(check(...fixture(true, 'https://github.com/advisories/GHSA-67qx-9g9r-35qr')).blocked, []);
+  assert.deepEqual(check(...fixture(false, 'https://github.com/advisories/GHSA-67qx-9g9r-35qr')).blocked.sort(), ['braces', 'builder']);
 });
 test('a new advisory in an already reviewed package still blocks CI', () => {
   assert.deepEqual(check(...fixture(true, 'https://github.com/advisories/NEW')).blocked.sort(), ['braces', 'builder']);
