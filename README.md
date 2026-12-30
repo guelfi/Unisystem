@@ -321,8 +321,10 @@ docker build -f frontend/Dockerfile -t unisystem-frontend ./frontend
 
 #### Executar com Docker Compose
 
+Por padrão, `docker-compose.yml` e `docker-compose.oci.yml` não publicam portas no host (uso atrás do `nginx-proxy`). Para acesso local direto em loopback (`127.0.0.1:6020` e `127.0.0.1:6025`), use o override local:
+
 ```bash
-docker-compose up -d
+docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
 ```
 
 ### Produção (OCI)
