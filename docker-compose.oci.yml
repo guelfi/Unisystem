@@ -4,8 +4,8 @@ services:
   unisystem-api:
     image: ${IMAGE_API:?digest obrigatorio}
     container_name: unisystem-api
-    ports:
-      - "6020:5050"
+    expose:
+      - "5050"
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       Jwt__Secret: ${UNISYSTEM_JWT_SECRET:?segredo JWT obrigatorio}
@@ -23,8 +23,8 @@ services:
   unisystem-frontend:
     image: ${IMAGE_FRONTEND:?digest obrigatorio}
     container_name: unisystem-frontend
-    ports:
-      - "6025:80"
+    expose:
+      - "80"
     depends_on:
       - unisystem-api
     networks:

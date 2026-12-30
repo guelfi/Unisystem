@@ -1,0 +1,7 @@
+services:
+  unisystem-api:
+    ports:
+      - "127.0.0.1:6020:5050"
+  unisystem-frontend:
+    ports:
+      - "127.0.0.1:6025:80"
